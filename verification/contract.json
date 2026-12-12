@@ -1,0 +1,8 @@
+{
+  "scope": "GitHub 仓库列表，按页请求，以 ID 去重，最多 100 项。非 200 拒绝，未解析分页响应头或处理重试。调用方管理已连通的套接字及超时。仅本地 HTTP/1.1 模拟，要求 Content-Length，正文上限 1 MiB。无 TLS 或真实服务验证。",
+  "domain": "数组长度和接受预算各 0 至 7，重复 ID 仅输出一次。",
+  "mutant": [
+    "        if !seen { if count >= limit || count >= 100 { return false; } ids[count] = id; count += 1; format(text, name, \"\\n\"); }",
+    "        if !seen { if count > limit || count >= 100 { return false; } ids[count] = id; count += 1; format(text, name, \"\\n\"); }"
+  ]
+}
